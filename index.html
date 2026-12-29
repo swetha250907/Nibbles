@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nibbles — Snake Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">✳</div>
+        <div>
+          <p class="eyebrow">ARCADE CLASSIC</p>
+          <h1>Nibbles<span>.</span></h1>
+        </div>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span> READY TO PLAY</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">A LITTLE GAME OF GROWTH</p>
+        <h2>Eat. Grow. <span>Don't crash.</span></h2>
+        <p class="subtitle">Guide your snake, collect the snacks, and see how long you can last.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span class="stat-label">SCORE</span><strong id="score">0</strong></div>
+        <div class="stat-card"><span class="stat-label">BEST</span><strong id="best">0</strong></div>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <div class="board-wrap">
+        <div class="board-heading"><span><span class="live-dot"></span> GAME BOARD</span><span class="board-size">20 × 20</span></div>
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="500" height="500" aria-label="Snake game board"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="overlay-symbol" id="overlaySymbol">✦</div>
+              <p class="eyebrow" id="overlayEyebrow">YOUR NEXT HIGH SCORE</p>
+              <h3 id="overlayTitle">Ready when you are?</h3>
+              <p id="overlayText">Use the arrow keys or WASD to guide your snake.</p>
+              <button id="startButton" class="primary-button">Start game <span>→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="game-actions">
+          <button id="pauseButton" class="secondary-button" disabled>Ⅱ <span>Pause</span></button>
+          <button id="restartButton" class="secondary-button">↻ <span>Restart</span></button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-card controls-card">
+          <div class="panel-title"><span class="panel-icon">⌘</span><h3>How to play</h3></div>
+          <p class="panel-description">Move around the board and eat the glowing snacks. Every snack makes your snake longer.</p>
+          <div class="key-guide">
+            <div class="key-cluster">
+              <span class="key blank"></span><span class="key">↑</span><span class="key blank"></span>
+              <span class="key">←</span><span class="key">↓</span><span class="key">→</span>
+            </div>
+            <div class="key-copy"><strong>Arrow keys</strong><span>or W A S D</span></div>
+          </div>
+          <div class="tip"><span>✦</span><p><strong>Quick tip</strong><br>Plan your turns early. You can't reverse straight into yourself!</p></div>
+        </div>
+
+        <div class="panel-card rules-card">
+          <div class="panel-title"><span class="panel-icon">◎</span><h3>Game rules</h3></div>
+          <ul class="rules-list">
+            <li><span class="rule-mark apple-mark">●</span> Eat a snack to score +10</li>
+            <li><span class="rule-mark snake-mark">▰</span> Your snake grows each time</li>
+            <li><span class="rule-mark danger-mark">×</span> Don't hit walls or yourself</li>
+          </ul>
+        </div>
+        <p class="footer-note">TAKE YOUR TIME. TRUST YOUR TURNS.</p>
+      </aside>
+    </section>
+    <footer>Made for fun <span>✳</span> One snack at a time.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
